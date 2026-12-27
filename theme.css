@@ -1,0 +1,114 @@
+/* theme.css - look A, "Observatory Logbook":
+   navy night, warm glow, serif headlines, thin lines, a candle flame for a logo.
+   It loads AFTER style.css, so anything here wins. */
+
+:root {
+  --text: #F7EFE2;                       /* warm cream: stands out on navy */
+  --muted: #CFC8DA;
+  --serif: "Cormorant Garamond", Georgia, serif;
+}
+
+body {
+  color: var(--text);
+  background:
+    radial-gradient(60% 70% at 85% 12%, rgba(255, 150, 70, .30), transparent 70%),   /* warm glow, top right */
+    radial-gradient(50% 60% at 8% 100%, rgba(60, 110, 230, .32), transparent 70%),   /* blue glow, bottom left */
+    #070B24;
+}
+.star-layer { opacity: .8; }
+
+/* ---------- fonts, buttons, panels ---------- */
+h1, h2, h3, .age-big, .ray-label, body .light-date b { font-family: var(--serif); font-weight: 500; }
+.btn { font-family: "Inter", sans-serif; letter-spacing: .02em; }
+.btn.primary { background: var(--amber); color: #241606;
+               box-shadow: 0 0 0 1px rgba(255, 181, 71, .6), 0 10px 40px rgba(255, 181, 71, .35); }
+.glass { background: rgba(8, 12, 34, .5); border: 1px solid rgba(247, 239, 226, .16);
+         border-radius: 16px; backdrop-filter: blur(6px); }
+
+/* ---------- the candle flame (logo) ---------- */
+.flame {
+  display: inline-block; width: 9px; height: 15px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 70%, #fff6dc 0, #FFD27A 40%, #FFB547 80%);
+  box-shadow: 0 0 14px 3px rgba(255, 181, 71, .7), 0 0 40px 10px rgba(255, 181, 71, .3);
+  transform-origin: 50% 100%;
+  animation: flicker 3.2s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1) rotate(-1deg); opacity: .95; }
+  25% { transform: scaleY(1.12) rotate(1.5deg); }
+  50% { transform: scaleY(.94) rotate(-1deg); opacity: 1; }
+  75% { transform: scaleY(1.08) rotate(1deg); }
+}
+
+/* ---------- home page ---------- */
+.topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+          display: flex; justify-content: space-between; align-items: center; padding: 28px 6vw; }
+.wordmark { display: flex; align-items: center; gap: 12px; font-family: var(--serif);
+            font-style: italic; font-size: 1.8rem; }
+.textlink { background: none; border: none; border-bottom: 1px solid rgba(247, 239, 226, .4);
+            color: var(--text); font: inherit; font-size: .95rem; padding: 0 0 3px; cursor: pointer; opacity: .9; }
+.textlink:hover { border-color: var(--amber); color: var(--amber); }
+
+.hero { display: flex; align-items: center; max-width: 1400px; min-height: 100vh;
+        margin: 0 auto; padding: 110px 6vw 90px; }
+.hero-text { max-width: 780px; }
+.eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; color: var(--amber);
+           font-size: .75rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 44px; height: 1px; background: var(--amber); }
+
+h1 { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: 1.02; letter-spacing: -.01em; margin: 0 0 26px; }
+h1 em { color: var(--amber); font-style: italic; text-shadow: 0 0 34px rgba(255, 181, 71, .5); }
+.lead { max-width: 500px; font-size: 1.08rem; line-height: 1.65; color: var(--muted); }
+.buttons { margin-top: 34px; }
+
+/* the single ray of light on the right: amber star -> thin line -> cyan Earth */
+.light-ray { position: absolute; right: 11vw; top: 150px; height: 380px; width: 2px; }
+.lr-star, .lr-earth { position: absolute; left: 50%; border-radius: 50%; transform: translateX(-50%); }
+.lr-star { top: -8px; width: 16px; height: 16px; background: #FFE2A8;
+           box-shadow: 0 0 34px 10px rgba(255, 181, 71, .7); }
+.lr-earth { bottom: -9px; width: 18px; height: 18px; background: var(--cyan);
+            box-shadow: 0 0 30px 8px rgba(92, 214, 255, .6); }
+.lr-line { position: absolute; inset: 0; background: linear-gradient(180deg, var(--amber), var(--cyan)); }
+.lr-label { position: absolute; right: 22px; top: 48%; width: 150px; text-align: right; font-family: var(--serif);
+            font-style: italic; font-size: 1.15rem; line-height: 1.25; color: var(--text); }
+
+/* "How it works": a thin line of text with hairline dividers, no cards */
+.how { max-width: none; margin: 0; padding: 90px 6vw 100px; text-align: left; }
+.how h2 { font-size: 2.6rem; font-style: italic; margin: 0 0 36px; }
+.steps { gap: 0; }
+.how .card { background: none; border: none; border-radius: 0; backdrop-filter: none; padding: 0 32px;
+             border-left: 1px solid rgba(247, 239, 226, .25); }
+.how .card:first-child { padding-left: 0; border-left: none; }
+.how .num { width: auto; height: auto; display: block; background: none; box-shadow: none; border-radius: 0;
+            font-family: var(--serif); font-size: 1.5rem; font-weight: 500; color: var(--amber); }
+.how .card h3 { font-size: 1.5rem; margin: 6px 0 8px; }
+.credit { margin-top: 48px; }
+
+/* ---------- phones ---------- */
+@media (max-width: 900px) {
+  .light-ray { display: none; }
+}
+@media (max-width: 800px) {
+  .hero { padding-top: 120px; align-items: flex-start; }
+  .how .card { padding: 20px 0; border-left: none; border-top: 1px solid rgba(247, 239, 226, .25); }
+  .how .card:first-child { border-top: none; }
+}
+
+/* ---------- phone fixes (added after testing on an iPhone-sized screen) ---------- */
+@media (max-width: 800px) {
+  /* date page: let every box shrink so nothing is cut off on the right */
+  .date-layout { grid-template-columns: minmax(0, 1fr); padding: 20px 5vw 40px; gap: 18px; align-items: start; }
+  .date-panel { padding: 22px; }
+  .date-boxes { grid-template-columns: .9fr 1.5fr 1.1fr; gap: 8px; }
+  .date-boxes label { min-width: 0; }
+  .date-boxes input, .date-boxes select { width: 100%; min-width: 0; padding: 11px 8px; }
+  .ray { padding: 22px; }
+  .ray-star { width: 30px; height: 30px; }
+  .ray-earth { width: 36px; height: 36px; }
+}
+
+/* home page on tall phones: show the light ray under the button instead of hiding it */
+@media (max-width: 800px) and (min-height: 760px) {
+  .light-ray { display: block; top: auto; bottom: 90px; right: auto; left: 50%; height: 140px; }
+}

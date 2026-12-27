@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Birthlight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <!-- Two layers of twinkling stars (JavaScript fills them in) -->
+  <div class="star-layer" id="stars-back"></div>
+  <div class="star-layer" id="stars-front"></div>
+
+  <!-- SCREEN 1: INTRO -->
+  <section class="screen active" id="screen-intro">
+    <header class="topbar">
+      <div class="wordmark"><span class="flame"></span>Birthlight</div>
+      <button class="textlink" id="how-btn">How it works</button>
+    </header>
+
+    <div class="hero">
+      <div class="hero-text">
+        <div class="eyebrow">For every birthday, a different star</div>
+        <h1>The light that left a star <em>the day you were born</em> is reaching you tonight.</h1>
+        <p class="lead">Light travels one light-year every year. Tell us your birthday and we will
+          find the real stars whose light set off the year you arrived, and the day it left.</p>
+        <div class="buttons">
+          <button class="btn primary" data-go="date">Find my birthday star</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- A single ray of light: an amber star at the top, a cyan Earth at the bottom -->
+    <div class="light-ray" aria-hidden="true">
+      <span class="lr-star"></span>
+      <span class="lr-line"></span>
+      <span class="lr-earth"></span>
+      <span class="lr-label">starlight, on its way to you</span>
+    </div>
+
+    <div class="how" id="how">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="card"><div class="num">01</div><h3>Your birthday</h3>
+          <p>We read today's date from your device and count how long you have been alive.</p></div>
+        <div class="card"><div class="num">02</div><h3>Years become light-years</h3>
+          <p>Light covers one light-year each year, so your age is also a distance in space.</p></div>
+        <div class="card"><div class="num">03</div><h3>Your birthday star</h3>
+          <p>Real stars from ESA's Gaia catalogue sit at that distance. Their light left around the day you were born.</p></div>
+      </div>
+      <p class="credit">Star data: ESA Gaia DR3 and the NASA Exoplanet Archive.</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: YOUR DATE -->
+  <section class="screen" id="screen-date">
+    <div class="date-layout">
+      <div class="glass date-panel">
+        <button class="back" data-go="intro">← Back</button>
+        <h2>When were you born?</h2>
+        <p class="sub">We turn your age into a distance in light-years.</p>
+
+        <div class="date-boxes">
+          <label>Day
+            <input id="d-day" type="number" inputmode="numeric" min="1" max="31" placeholder="DD">
+          </label>
+          <label>Month
+            <select id="d-month">
+              <option value="">Month</option>
+              <option value="1">January</option><option value="2">February</option>
+              <option value="3">March</option><option value="4">April</option>
+              <option value="5">May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option>
+              <option value="9">September</option><option value="10">October</option>
+              <option value="11">November</option><option value="12">December</option>
+            </select>
+          </label>
+          <label>Year
+            <input id="d-year" type="number" inputmode="numeric" min="1900" max="2100" placeholder="YYYY">
+          </label>
+        </div>
+        <div class="error" id="date-error"></div>
+
+        <div class="age-card">
+          <div class="age-label">Your age in light-years</div>
+          <div class="age-big"><span id="age-num">--</span><small> ly</small></div>
+          <div class="age-sub" id="age-sub">Enter your birth date to see it.</div>
+        </div>
+
+        <button class="btn primary wide" id="launch" disabled>Launch the light</button>
+      </div>
+
+      <div class="glass ray">
+        <div class="ray-label"><span id="ray-years">--</span> years of travel</div>
+        <div class="ray-track">
+          <div class="ray-star"></div>
+          <div class="ray-line"><div class="ray-pulse"></div></div>
+          <div class="ray-earth"></div>
+        </div>
+        <div class="ray-names"><span>A star</span><span>You</span></div>
+        <p class="ray-caption" id="ray-caption">Light leaves a star and travels for years before it reaches your eyes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: STAR MAP (map.js builds this page) -->
+  <section class="screen" id="screen-map">
+    <div class="center-panel glass">
+      <h2>Your star map</h2>
+      <p id="map-summary">Loading...</p>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  <script src="map.js"></script>
+  <script src="card.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* style.css - deep-space theme for Birthlight */
+:root {
+  --amber: #FFB547;
+  --cyan: #5CD6FF;
+  --text: #E8ECF8;
+  --muted: #A9B3D6;
+  --tilt: 68deg;                       /* how much the orbit rings are tilted */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  /* dark navy with soft purple and blue nebula glow */
+  background:
+    radial-gradient(55% 50% at 82% 18%, rgba(130, 70, 230, .38), transparent 70%),
+    radial-gradient(50% 45% at 12% 85%, rgba(40, 110, 235, .32), transparent 70%),
+    radial-gradient(40% 40% at 50% 50%, rgba(80, 60, 180, .14), transparent 70%),
+    #070B24;
+}
+
+/* ---------- twinkling stars ---------- */
+.star-layer { position: fixed; inset: -20px; pointer-events: none; transition: transform .25s ease-out; }
+.star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 4s ease-in-out infinite; }
+@keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* ---------- screens with smooth transitions ---------- */
+.screen {
+  position: fixed; inset: 0; overflow-y: auto;
+    overflow-x: hidden;
+  opacity: 0; visibility: hidden; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease, visibility .6s;
+}
+.screen.active { opacity: 1; visibility: visible; transform: none; }
+
+/* ---------- headings, text, buttons ---------- */
+h1, h2, h3, .brand { font-family: "Space Grotesk", sans-serif; }
+.brand { color: var(--cyan); letter-spacing: .12em; text-transform: uppercase; font-size: .9rem; margin-bottom: 22px; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.9rem); line-height: 1.08; margin: 0 0 20px; }
+h1 span { color: var(--amber); text-shadow: 0 0 28px rgba(255, 181, 71, .45); }
+.lead { color: var(--muted); font-size: 1.1rem; line-height: 1.6; max-width: 540px; }
+
+.buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+.btn {
+  font-family: "Space Grotesk", sans-serif; font-size: 1rem; font-weight: 500;
+  padding: 14px 26px; border-radius: 999px; border: 1px solid transparent;
+  cursor: pointer; transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: linear-gradient(135deg, #FFC766, var(--amber)); color: #1b1230; box-shadow: 0 0 26px rgba(255, 181, 71, .45); }
+.btn.ghost { background: rgba(255, 255, 255, .06); color: var(--text); border-color: rgba(190, 210, 255, .3); backdrop-filter: blur(8px); }
+
+/* glassy panels */
+.glass { background: rgba(255, 255, 255, .06); border: 1px solid rgba(190, 210, 255, .2); border-radius: 22px; backdrop-filter: blur(14px); box-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
+
+/* ---------- intro layout ---------- */
+.hero { min-height: 100vh; max-width: 1280px; margin: 0 auto; padding: 0 6vw;
+        display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; }
+
+/* ---------- decorative Earth with tilted orbits (CSS 3D) ---------- */
+.scene { position: relative; width: min(520px, 88vw); aspect-ratio: 1; margin: 0 auto; perspective: 900px; }
+.system { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--tilt)); }
+
+.orbit {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--d); height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  border: 1px solid rgba(160, 190, 255, .35); border-radius: 50%;
+  transform-style: preserve-3d;
+  animation: spin var(--t) linear infinite;
+}
+.orbit.amber { border-color: rgba(255, 181, 71, .8); box-shadow: 0 0 22px rgba(255, 181, 71, .35), inset 0 0 22px rgba(255, 181, 71, .2); }
+@keyframes spin { to { transform: rotateZ(360deg); } }
+
+/* A planet rides its orbit. It spins the opposite way and un-tilts itself,
+   so it always looks like a round, shaded ball (light from the upper left). */
+.planet {
+  position: absolute; top: 0; left: 50%;
+  width: var(--s); height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #fff 0, var(--c1) 16%, var(--c2) 58%, #050818 112%);
+  box-shadow: 0 0 18px var(--glow);
+  animation: counter var(--t) linear infinite;
+}
+@keyframes counter {
+  from { transform: rotateZ(0deg)    rotateX(calc(var(--tilt) * -1)); }
+  to   { transform: rotateZ(-360deg) rotateX(calc(var(--tilt) * -1)); }
+}
+
+.earth {
+  position: absolute; left: 50%; top: 50%; width: 26%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #d9f6ff 0, #5CD6FF 22%, #1f7fc4 52%, #0a2a63 82%, #040b22 100%);
+  box-shadow: 0 0 40px rgba(92, 214, 255, .65), 0 0 90px rgba(92, 214, 255, .3), inset -16px -12px 28px rgba(0, 0, 25, .65);
+}
+
+/* ---------- how it works ---------- */
+.how { max-width: 1100px; margin: 0 auto; padding: 40px 6vw 80px; text-align: center; }
+.how h2 { font-size: 2rem; margin-bottom: 28px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; }
+.card { background: rgba(255, 255, 255, .06); border: 1px solid rgba(190, 210, 255, .2); border-radius: 22px; padding: 24px; backdrop-filter: blur(14px); }
+.card h3 { margin: 12px 0 8px; font-size: 1.15rem; }
+.card p { color: var(--muted); line-height: 1.55; margin: 0; }
+.num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: "Space Grotesk"; font-weight: 700; color: #1b1230; background: var(--amber); box-shadow: 0 0 16px rgba(255, 181, 71, .6); }
+.credit { margin-top: 40px; color: var(--muted); font-size: .85rem; }
+
+.center-panel { max-width: 460px; margin: 25vh auto 0; padding: 40px; text-align: center; }
+
+/* ---------- phones ---------- */
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding-top: 60px; text-align: left; }
+  .steps { grid-template-columns: 1fr; }
+}
+/* ---------- page 2: your date ---------- */
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn.wide { width: 100%; margin-top: 18px; }
+
+.date-layout { min-height: 100vh; max-width: 1150px; margin: 0 auto; padding: 40px 6vw;
+               display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+.date-panel { padding: 32px; }
+.date-panel h2 { font-size: 2rem; margin: 14px 0 6px; }
+.sub { color: var(--muted); margin: 0 0 22px; }
+.back { background: none; border: none; color: var(--cyan); font: inherit; cursor: pointer; padding: 0; }
+
+.date-boxes { display: grid; grid-template-columns: 1fr 1.6fr 1.2fr; gap: 12px; }
+.date-boxes label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; color: var(--muted); }
+.date-boxes input, .date-boxes select {
+  font: inherit; font-size: 1.1rem; color: var(--text); padding: 12px;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(190, 210, 255, .3); border-radius: 12px;
+}
+.date-boxes select option { color: #111; }
+.date-boxes input:focus, .date-boxes select:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 14px rgba(92, 214, 255, .45); }
+.error { min-height: 22px; margin-top: 10px; color: #ff9aa8; font-size: .9rem; }
+
+.age-card { margin-top: 10px; padding: 18px 20px; border-radius: 16px; text-align: center;
+            background: rgba(255, 181, 71, .08); border: 1px solid rgba(255, 181, 71, .4); }
+.age-label { color: var(--muted); font-size: .85rem; }
+.age-big { font-family: "Space Grotesk", sans-serif; font-size: 3rem; font-weight: 700; color: var(--amber); text-shadow: 0 0 24px rgba(255, 181, 71, .5); }
+.age-big small { font-size: 1.1rem; }
+.age-sub { color: var(--muted); font-size: .9rem; }
+
+/* light ray from a star to Earth */
+.ray { padding: 30px; }
+.ray-label { text-align: center; font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; color: var(--amber); margin-bottom: 26px; }
+.ray-track { display: flex; align-items: center; gap: 0; }
+.ray-star, .ray-earth { flex: none; border-radius: 50%; }
+.ray-star { width: 38px; height: 38px;
+  background: radial-gradient(circle at 35% 30%, #fff, #FFD98A 35%, var(--amber) 70%);
+  box-shadow: 0 0 30px rgba(255, 181, 71, .9), 0 0 70px rgba(255, 181, 71, .4); }
+.ray-earth { width: 46px; height: 46px;
+  background: radial-gradient(circle at 30% 28%, #d9f6ff 0, #5CD6FF 25%, #1f7fc4 55%, #0a2a63 85%, #040b22 100%);
+  box-shadow: 0 0 28px rgba(92, 214, 255, .7), inset -8px -6px 14px rgba(0, 0, 25, .6); }
+.ray-line { position: relative; flex: 1; height: 3px; margin: 0 6px;
+  background: linear-gradient(90deg, rgba(255, 181, 71, .9), rgba(92, 214, 255, .9)); border-radius: 2px; }
+.ray-pulse { position: absolute; top: -5px; left: 0; width: 46px; height: 13px; border-radius: 10px;
+  background: radial-gradient(closest-side, #fff, rgba(255, 255, 255, 0));
+  box-shadow: 0 0 18px #fff; animation: travel 2.8s ease-in infinite; }
+@keyframes travel { from { left: 0; opacity: 1; } to { left: calc(100% - 46px); opacity: .6; } }
+.ray-names { display: flex; justify-content: space-between; margin-top: 12px; color: var(--muted); font-size: .85rem; }
+.ray-caption { margin: 22px 0 0; color: var(--muted); text-align: center; line-height: 1.5; }
+
+@media (max-width: 800px) { .date-layout { grid-template-columns: 1fr; padding-top: 24px; } }  

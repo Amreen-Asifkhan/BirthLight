@@ -1,0 +1,59 @@
+/* map.css - page 3: the star map */
+
+/* the blue Earth glow from option B, behind the map page */
+#screen-map::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 55vh; z-index: 0;
+  pointer-events: none; background: radial-gradient(70% 100% at 50% 100%, rgba(60, 130, 230, .35), transparent 70%); }
+
+.map-layout { position: relative; z-index: 1; min-height: 100vh; max-width: 1300px; margin: 0 auto; padding: 24px 4vw 40px;
+              display: grid; grid-template-columns: 1fr 360px; gap: 22px; align-items: start; }
+.map-head h2 { font-size: 2rem; margin: 10px 0 4px; }
+
+.map-stage { position: relative; height: min(66vh, 640px); border-radius: 24px; overflow: hidden;
+             border: 1px solid rgba(190, 210, 255, .18); background: rgba(5, 8, 30, .35); }
+#map-canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#map-canvas:active { cursor: grabbing; }
+
+.tooltip { position: absolute; left: 0; top: 0; padding: 8px 12px; border-radius: 12px; font-size: .85rem;
+           line-height: 1.35; background: rgba(10, 14, 40, .88); border: 1px solid rgba(255, 181, 71, .5);
+           color: var(--text); pointer-events: none; opacity: 0; transition: opacity .15s; white-space: nowrap; z-index: 3; }
+.tooltip.show { opacity: 1; }
+.legend { position: absolute; left: 16px; top: 14px; display: flex; gap: 14px; flex-wrap: wrap; font-size: .78rem; color: var(--muted); }
+.hint { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: .8rem; color: var(--muted); pointer-events: none; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.dot.cyan { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.dot.amber { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+.dot.halo { border: 2px solid #B79CFF; }
+
+.chips-title { margin: 18px 0 10px; color: var(--muted); font-size: .9rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { font: inherit; font-size: .88rem; color: var(--text); background: rgba(255, 255, 255, .06);
+        border: 1px solid rgba(190, 210, 255, .25); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: .2s; }
+.chip:hover { border-color: var(--amber); }
+.chip.active { background: rgba(255, 181, 71, .18); border-color: var(--amber); box-shadow: 0 0 14px rgba(255, 181, 71, .35); }
+.chip.has-planets::after { content: " ✦"; color: #B79CFF; }
+
+.info { padding: 26px; position: sticky; top: 20px; }
+.info-tag { color: var(--amber); letter-spacing: .14em; font-size: .72rem; font-weight: 500; }
+.info h3 { font-size: 1.6rem; margin: 6px 0 2px; }
+.info-id { color: var(--muted); font-size: .78rem; word-break: break-all; }
+.light-date { margin: 18px 0; padding: 14px 16px; border-radius: 16px; text-align: center;
+              background: rgba(255, 181, 71, .08); border: 1px solid rgba(255, 181, 71, .4); }
+.light-date small { display: block; color: var(--muted); font-size: .78rem; }
+.light-date b { display: block; font-size: 1.5rem; color: var(--amber);
+                text-shadow: 0 0 20px rgba(255, 181, 71, .5); margin: 4px 0; }
+.light-date span { color: var(--muted); font-size: .85rem; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 14px; }
+.facts div { margin: 0; }
+.facts dt { color: var(--muted); font-size: .75rem; }
+.facts dd { margin: 2px 0 0; font-size: .95rem; }
+.facts dd small { color: var(--muted); }
+.planet-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.planet-tags span { font-size: .78rem; padding: 4px 10px; border-radius: 999px; border: 1px solid #B79CFF; color: #D5C6FF; }
+.story { line-height: 1.6; font-size: .95rem; margin: 6px 0 10px; }
+.fine { color: var(--muted); font-size: .72rem; margin: 0; }
+
+@media (max-width: 900px) {
+  .map-layout { grid-template-columns: 1fr; }
+  .map-stage { height: 56vh; }
+  .info { position: static; }
+}
