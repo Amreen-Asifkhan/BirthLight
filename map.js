@@ -115,7 +115,8 @@
     });
 
     selected = null; hovered = null; autoSpin = true;
-    if (ordered.length) selectStar(ordered[0]);
+        const firstPick = ordered.find(st => st.s.n_planets > 0) || ordered.find(st => !st.s.name.startsWith("Gaia ")) || ordered[0];
+    if (ordered.length) selectStar(firstPick);
     else showEmpty();
 
     requestAnimationFrame(() => { resize(); startLoop(); });
