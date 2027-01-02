@@ -1,6 +1,6 @@
 # Birthlight
 
-*The light that left a star the day you were born is reaching you tonight.
+The light that left a star the day you were born is reaching you tonight.
 
 Live site:  https://amreen-asifkhan.github.io/BirthLight/
 
@@ -32,5 +32,6 @@ This is an independent project, not affiliated with or endorsed by ESA or NASA.
 
 ## Run it locally
 
-Serve the folder with `python -m http.server 8000` and open http://localhost:8000. To rebuild the data, run `pip install -r requirements.txt` and then `python fetch_data.py`.
+Serve the folder with `python -m http.server 8000` and open http://localhost:8000. To rebuild the data, run `pip install -r requirements.txt` and then `python fetch_data.py.
+
 
