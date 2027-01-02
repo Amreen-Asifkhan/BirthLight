@@ -193,7 +193,7 @@
     const days = Math.round((left - birth) / MS_PER_DAY);
     const n = Math.abs(days);
     const span = n <= 60 ? `${n} day${n === 1 ? "" : "s"}` : `about ${Math.round(n / 30.44)} months`;
-    const rel = n === 0 ? "the very day you were born" : days > 0 ? `${span} after you were born` : `${span} before you were born`;
+        const rel = n === 0 ? "the very day you were born" : days > 0 ? `${span} after your birthday (${longDate(birth)})` : `${span} before your birthday (${longDate(birth)})`;
     ctx.fillStyle = "#CFC8DA"; ctx.font = '400 13px Inter, sans-serif';
     ctx.fillText(rel, 270, 652);
 
